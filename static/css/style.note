@@ -1,0 +1,14 @@
+Notes and usage tips
+Accessibility: Add visible focus styles for interactive elements (e.g., .accordion-btn:focus { box-shadow: 0 0 0 3px rgba(241,196,15,0.3); }) because outline: none removes keyboard focus indicator.
+Contrast: You use white text on images and semi-transparent overlays — test color contrast (WCAG) especially for small text and links.
+Header height consistency: You set header height: 80px and logo height: 80px. If you change header padding or height, update logo and main top padding (padding-top: 120px) accordingly.
+Performance: Large background-size: cover images can be heavy. Provide optimized images and consider media queries to load smaller images on mobile.
+Mobile nav: .center-nav ul.show implies JavaScript toggling. Ensure the toggle also manages aria-expanded and aria-hidden for accessibility.
+Overlay stacking: body::before uses z-index: -1. If you add other negative z-index elements, test stacking order. Alternatively, use a dedicated overlay element inside body with controlled z-index.
+Accordion behavior: .accordion-content is display:none by default. Use JS to toggle display:block or better, toggle a class that controls max-height with transitions for smooth animation.
+Common pitfalls to avoid
+Hard-coded sizes: Avoid too many fixed heights (e.g., header 80px) unless you handle scaling for small screens.
+Missing focus styles: Removing outlines without replacement harms keyboard users.
+Z-index conflicts: Keep a z-index plan (e.g., header 1000, loader 2000) and document it to avoid surprises.
+Pseudo-element behind content: body::before with z-index:-1 can be hidden behind the page background in some setups; prefer z-index: 0 on pseudo-element and z-index: 1 on content for clarity.
+

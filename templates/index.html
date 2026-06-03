@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Nagasha Systems</h1>
+      <p>We deliver innovative telecom and IT solutions tailored to your business needs.</p>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="intro">
+    <h2>Why Choose Us?</h2>
+    <p>
+      With expertise in telecom signaling, cloud services, and IT integration,
+      Nagasha Systems ensures reliable, scalable, and future‑ready solutions for enterprises.
+    </p>
+  </section>
+
+  <!-- Summary Section -->
+  <section class="summary">
+    <h2>Nagasha Systems – Technology Delivered, Solutions Designed</h2>
+    <ul>
+      <li><strong>Trusted Distribution:</strong> Partners with global leaders like Enghouse, Ribbon, and Sangoma, ensuring access to cutting-edge products.</li>
+      <li><strong>Custom Development:</strong> Expertise in software and mobile apps, delivering tailored solutions built around client needs.</li>
+      <li><strong>Enterprise Solutions:</strong> Proven platforms for Contact Center, IP-PBX, IVR, and Conferencing.</li>
+      <li><strong>Professional Services:</strong> End-to-end consultancy, deployment, and integration support for seamless implementation.</li>
+    </ul>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <a href="{{ url_for('services') }}" class="btn-primary">Explore Our Services</a>
+    <a href="{{ url_for('contact') }}" class="btn-secondary">Get in Touch</a>
+  </section>
+{% endblock %}

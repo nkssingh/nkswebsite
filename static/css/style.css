@@ -1,0 +1,473 @@
+/* ===================================================================
+   style.css - Nagasha Systems
+   - Complete merged stylesheet including:
+     * Typography & Colors (from attached document)
+     * Accessibility skip-link snippet (added)
+     * Loader, header, nav, hero, cards, footer, accordion, responsive rules
+   - Each line has a concise explanatory comment for maintainability
+   =================================================================== */
+
+/* Reset box-sizing for predictable sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* include padding and border in element width/height */
+}
+
+/* Ensure html and body occupy full height and remove default margins */
+html, body {
+  height: 100%; /* ensures body can stretch to full viewport height */
+  margin: 0; /* removes default browser margin to avoid unexpected gaps */
+  padding: 0; /* reset padding to zero for consistency */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; /* system font stack for performance and consistency */
+  color: #222; /* default text color for non-overlaid contexts */
+  background: #0c7bcc; /* fallback background color */
+  line-height: 1.45; /* comfortable default line height */
+  -webkit-font-smoothing: antialiased; /* improve font rendering on WebKit */
+  -moz-osx-font-smoothing: grayscale; /* improve font rendering on macOS */
+}
+
+/* === Typography & Colors === */
+/* Define reusable color variables for consistent theme */
+:root {
+  --primary-blue: #0a3d62; /* main brand blue — use for header, footer, primary UI */
+  --accent-gold: #f1c40f; /* highlight gold — use for hover states, accents, CTAs */
+  --neutral-gray: #6c757d; /* neutral gray for secondary text or disabled states */
+  --light-bg: #f8f9fa; /* light background shade for cards or sections */
+}
+
+/* === Global Background === */
+/* Apply background image and default text color for overlayed design */
+body {
+  background: url("/static/images/abstract_bg.png") no-repeat center center fixed; /* background image, centered and fixed to viewport */
+  background-size: cover; /* scale image to cover entire viewport without distortion */
+  color: #ffffff; /* default text color for pages that use the background image */
+}
+
+/* Overlay pseudo-element to improve readability over background image */
+body::before {
+  content: ""; /* required to create a pseudo-element */
+  position: fixed; /* fixed so overlay stays with viewport, not document flow */
+  inset: 0; /* shorthand for top:0; right:0; bottom:0; left:0; */
+  background: rgba(255, 255, 255, 0.15); /* semi-transparent white overlay to soften background and improve contrast */
+  z-index: -1; /* places overlay behind content; ensure other elements have z-index > -1 */
+}
+
+/* Ensure headings, paragraphs and links inherit white color by default in this theme */
+body, p, h1, h2, h3, h4, h5, h6, a {
+  color: #ffffff; /* forces headings, paragraphs, and links to white — override where needed */
+}
+
+/* Keep hero, main, and footer above the overlay */
+.hero-content, .main-content, .footer {
+  position: relative; /* establishes a stacking context for z-index to work */
+  z-index: 1; /* ensures these sections sit above the body::before overlay */
+}
+
+/* ===========================
+   Accessibility: Skip Link
+   - Visually hidden by default, visible on keyboard focus
+   =========================== */
+
+/* visually hide by default but keep accessible to screen readers */
+.skip-link {
+  position: absolute; /* take it out of normal flow */
+  left: -9999px; /* move off-screen so it's not visible by default */
+  top: auto; /* reset top to automatic */
+  width: 1px; /* tiny width to minimize layout impact */
+  height: 1px; /* tiny height to minimize layout impact */
+  overflow: hidden; /* hide overflow content */
+  clip: rect(1px, 1px, 1px, 1px); /* clip to a 1px rectangle to hide visually */
+  white-space: nowrap; /* prevent wrapping */
+  z-index: 1000; /* ensure it can appear above other elements when revealed */
+  text-decoration: none; /* remove underline by default */
+}
+
+/* show when keyboard-focused (use :focus-visible when supported) */
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed; /* fix to viewport so it is visible */
+  left: 1rem; /* small left offset from viewport edge */
+  top: 1rem; /* small top offset from viewport edge */
+  width: auto; /* allow natural width */
+  height: auto; /* allow natural height */
+  padding: 0.5rem 0.75rem; /* comfortable clickable area */
+  background: #0057b8; /* high-contrast background color for visibility */
+  color: #ffffff; /* white text for contrast */
+  font-weight: 600; /* slightly bolder text for readability */
+  border-radius: 4px; /* rounded corners for modern look */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* subtle shadow to lift it above content */
+  clip: auto; /* remove clipping so text is visible */
+  overflow: visible; /* allow overflow to be visible */
+  white-space: normal; /* allow wrapping if needed */
+  text-decoration: none; /* ensure no underline when visible */
+}
+
+/* optional: smooth appearance for reveal */
+.skip-link:focus,
+.skip-link:focus-visible {
+  transition: transform 0.12s ease, opacity 0.12s ease; /* subtle transition for reveal */
+}
+
+/* ===========================
+   Header / Navigation
+   =========================== */
+/* Fixed header bar with logo and navigation */
+.fixed-header {
+  background: var(--primary-blue); /* header background color using CSS variable */
+  color: #fff; /* header text color */
+  padding: 15px 60px; /* vertical 15px, horizontal 60px — adjust for smaller screens */
+  position: fixed; /* fixes header to top of viewport */
+  top: 0; /* aligns header to very top */
+  width: 100%; /* full width so it spans viewport */
+  z-index: 1000; /* high z-index to stay above most elements */
+  display: flex; /* use flexbox for horizontal layout */
+  justify-content: space-between; /* pushes logo to left and nav to right */
+  align-items: center; /* vertically centers children inside header */
+  box-sizing: border-box; /* includes padding in width calculations */
+  height: 80px; /* fixed header height — be consistent with logo height */
+}
+
+/* Logo styling — enlarged */
+.logo img {
+  height: 80px; /* sets logo height to match header; use width:auto to preserve aspect ratio */
+  width: auto; /* keeps aspect ratio so image doesn't stretch */
+  max-height: 100%; /* prevents logo from exceeding header height if container shrinks */
+  display: block; /* remove inline-gap below images */
+}
+
+/* Navigation menu styling */
+.center-nav ul {
+  list-style: none; /* removes bullets from list */
+  display: flex; /* horizontal list items */
+  gap: 25px; /* space between nav items */
+  margin: 0; /* reset default ul margin */
+  padding: 0; /* reset default ul padding */
+}
+
+.center-nav a {
+  color: #fff; /* link color in nav */
+  text-decoration: none; /* remove underline */
+  font-weight: 500; /* medium weight for readability */
+  transition: color 0.3s ease; /* smooth color transition on hover */
+  padding: 0.5rem 0.35rem; /* small padding for hit area */
+  border-radius: 4px; /* rounded corners for hover background */
+}
+
+.center-nav a:hover,
+.center-nav a:focus {
+  background: rgba(0, 87, 184, 0.06); /* subtle background on hover/focus */
+  outline: none; /* remove default outline (ensure custom focus styles elsewhere) */
+}
+
+.center-nav a:hover {
+  color: var(--accent-gold); /* hover color uses accent variable */
+}
+
+/* ===========================
+   Main Content
+   =========================== */
+/* Add padding to avoid overlap with fixed header */
+main, .main-content {
+  flex: 1; /* allows main to grow in a flex container (if parent is flex) */
+  padding: 120px 20px 40px; /* top padding accounts for fixed header height + spacing */
+}
+
+/* If you add tabindex="-1" to main for skip-link focus, add focus styles */
+#main-content:focus {
+  outline: none; /* remove default outline */
+  box-shadow: 0 0 0 3px rgba(0,87,184,0.18); /* visible focus ring for accessibility */
+  border-radius: 4px; /* rounded corners to match site aesthetic */
+}
+
+/* ===========================
+   Footer
+   =========================== */
+/* Footer background and spacing */
+footer {
+  background: var(--primary-blue); /* footer uses primary color for consistency */
+  color: #fff; /* footer text color */
+  padding: 40px 20px; /* comfortable spacing inside footer */
+  margin-top: auto; /* pushes footer to bottom in flex layouts */
+}
+
+/* Footer container layout */
+.footer-container {
+  display: flex; /* horizontal layout for footer columns */
+  justify-content: space-between; /* space columns evenly */
+  flex-wrap: wrap; /* wrap columns on small screens */
+  margin-bottom: 20px; /* space below container */
+}
+
+/* Footer column styling */
+.footer-col {
+  flex: 1; /* columns share available space */
+  min-width: 200px; /* prevents columns from becoming too narrow */
+  margin: 10px; /* spacing between columns */
+}
+
+/* Footer headings */
+.footer-col h4 {
+  margin-bottom: 15px; /* space below heading */
+  font-weight: 600; /* slightly bolder for emphasis */
+  color: var(--accent-gold); /* accent color for headings to stand out */
+}
+
+/* === Quick Links Split into 2 Blocks === */
+.quick-links {
+  text-align: center; /* center heading above the two blocks */
+}
+
+.quick-links h4 {
+  margin-bottom: 20px; /* space below quick links heading */
+  font-weight: 600; /* emphasize heading */
+  color: var(--accent-gold); /* use accent color for visual hierarchy */
+}
+
+.footer-links {
+  display: flex; /* place the two blocks side-by-side */
+  justify-content: center; /* center the blocks horizontally */
+  gap: 60px; /* space between the two blocks */
+}
+
+.footer-block {
+  list-style: none; /* remove bullets */
+  margin: 0; /* reset margin */
+  padding: 0; /* reset padding */
+}
+
+.footer-block li {
+  margin-bottom: 8px; /* space between list items */
+}
+
+.footer-block a {
+  color: #fff; /* link color in footer */
+  text-decoration: none; /* remove underline */
+  transition: color 0.3s ease; /* smooth hover transition */
+}
+
+.footer-block a:hover,
+.footer-block a:focus {
+  color: var(--accent-gold); /* hover color for footer links */
+  text-decoration: underline; /* underline on hover/focus for clarity */
+}
+
+/* Footer bottom note */
+.footer-bottom {
+  text-align: center; /* center the copyright / note */
+  font-size: 0.9rem; /* slightly smaller text */
+  border-top: 1px solid rgba(255,255,255,0.2); /* subtle divider line above bottom note */
+  padding-top: 15px; /* space above the bottom note */
+  color: rgba(255,255,255,0.9); /* slightly muted white for readability */
+}
+
+/* ===========================
+   Social Icons
+   =========================== */
+/* Social media icons styling */
+.social-icons {
+  display: flex; /* horizontal layout for icons */
+  gap: 12px; /* space between icons */
+  align-items: center; /* vertically center icons */
+}
+
+.social-icons img {
+  width: 32px; /* icon width */
+  height: 32px; /* icon height */
+  object-fit: contain; /* preserve aspect ratio inside box */
+  border-radius: 4px; /* slight rounding for modern look */
+  transition: transform 0.3s ease; /* smooth scale on hover */
+}
+
+.social-icons img:hover,
+.social-icons a:focus img {
+  transform: scale(1.1); /* slight enlarge on hover for affordance */
+}
+
+/* ===========================
+   Loader
+   =========================== */
+/* Fullscreen loader overlay (hidden by default in HTML unless activated) */
+#loader {
+  position: fixed; /* covers viewport while loading */
+  width: 100%; /* full width */
+  height: 100%; /* full height */
+  background: var(--primary-blue); /* solid background while loading */
+  display: flex; /* center spinner */
+  justify-content: center; /* horizontal center */
+  align-items: center; /* vertical center */
+  z-index: 2000; /* above everything else while active */
+  top: 0; /* ensure top alignment */
+  left: 0; /* ensure left alignment */
+}
+
+/* Loader spinner animation */
+.loader-spinner {
+  border: 6px solid #f3f3f3; /* light track color */
+  border-top: 6px solid var(--accent-gold); /* accent color for the spinning segment */
+  border-radius: 50%; /* make it circular */
+  width: 60px; /* spinner size */
+  height: 60px; /* spinner size */
+  animation: spin 1s linear infinite; /* continuous rotation animation */
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); } /* full rotation */
+}
+
+/* ===========================
+   Cards
+   =========================== */
+/* Service and product cards grid */
+.service-grid, .product-grid {
+  display: grid; /* use CSS Grid for responsive columns */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* auto-fit columns with minimum width 280px */
+  gap: 25px; /* space between cards */
+}
+
+/* Card styling */
+.service-card, .product-card {
+  background: #14365d; /* semi-transparent dark card background */
+  color: #ffffff; /* card text color */
+  padding: 25px; /* inner spacing */
+  border-radius: 8px; /* rounded corners */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* subtle shadow for depth */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth hover transitions */
+}
+
+.service-card h2, .service-card p,
+.product-card h2, .product-card p {
+  color: #ffffff; /* ensure headings and paragraphs inside cards are white */
+}
+
+.service-card:hover, .product-card:hover {
+  transform: translateY(-6px); /* lift card slightly on hover */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15); /* stronger shadow on hover */
+}
+
+/* ===========================
+   Accordion
+   =========================== */
+/* Accordion button styling */
+.accordion-btn {
+  background: var(--primary-blue); /* button background */
+  color: #fff; /* button text color */
+  cursor: pointer; /* pointer cursor for interactivity */
+  padding: 12px; /* button padding */
+  width: 100%; /* full width so it aligns with content */
+  text-align: left; /* left-align text inside button */
+  border: none; /* remove default button border */
+  outline: none; /* remove default focus outline (consider adding custom focus) */
+  font-size: 1rem; /* readable font size */
+  margin-top: 10px; /* space above each accordion item */
+  border-radius: 4px; /* rounded corners */
+  display: flex; /* flex to place icon and text on same line */
+  justify-content: space-between; /* space between label and icon */
+  align-items: center; /* vertically center content */
+}
+
+.accordion-btn:hover,
+.accordion-btn:focus {
+  background: var(--accent-gold); /* hover background to indicate active affordance */
+  color: #000; /* dark text for contrast on gold background */
+}
+
+/* Accordion content styling */
+.accordion-content {
+  display: none; /* hidden by default — toggle to block when active */
+  padding: 15px; /* inner spacing */
+  background: #f9f9f9; /* light background for content area */
+  border: 1px solid #ddd; /* subtle border to separate from page */
+  border-radius: 4px; /* rounded corners */
+  margin-top: 5px; /* space between button and content */
+  text-align: left; /* left-align content text */
+  color: #222; /* dark text for readability inside content */
+}
+
+/* ===========================
+   Hero Section
+   =========================== */
+/* Hero banner with overlay */
+.hero {
+  background: url("/static/images/it_background.png") center/cover no-repeat; /* hero background image, centered and covering area */
+  height: 50vh; /* hero height is half the viewport height */
+  display: flex; /* center content horizontally and vertically */
+  justify-content: center; /* horizontal center */
+  align-items: center; /* vertical center */
+  text-align: center; /* center text inside hero */
+  position: relative; /* for overlay pseudo-element positioning */
+  color: #fff; /* default hero text color */
+  overflow: hidden; /* hide overflow for decorative elements */
+}
+
+.hero::before {
+  content: ""; /* overlay pseudo-element */
+  position: absolute; /* positioned relative to .hero */
+  inset: 0; /* fill the hero area */
+  background: rgba(0,0,0,0.4); /* dark overlay to improve text contrast */
+  z-index: 0; /* place overlay behind hero content */
+}
+
+.hero-content {
+  position: relative; /* keep content above overlay */
+  z-index: 1; /* ensure visibility above ::before */
+}
+
+.hero h1 {
+  font-size: 3rem; /* large headline size — scale down on small screens */
+  margin-bottom: 20px; /* space below headline */
+}
+
+.hero p {
+  font-size: 1.2rem; /* subheading size */
+  max-width: 600px; /* limit line length for readability */
+  margin: 0 auto; /* center paragraph horizontally */
+}
+
+/* ===========================
+   Responsive Nav & Footer
+   =========================== */
+/* Adjust layout for smaller screens */
+@media (max-width: 768px) {
+  .center-nav ul {
+    flex-direction: column; /* stack nav items vertically */
+    background: var(--primary-blue); /* background for mobile nav panel */
+    position: absolute; /* position relative to header */
+    top: 60px; /* place below header (adjust if header height changes) */
+    right: 0; /* align to right edge */
+    width: 220px; /* fixed width for mobile menu */
+    display: none; /* hidden by default — toggle with .show class */
+    padding: 1rem; /* add padding inside mobile menu */
+    gap: 0.5rem; /* reduce gap for stacked items */
+  }
+  .center-nav ul.show {
+    display: flex; /* show mobile menu when .show is added (via JS) */
+  }
+
+  .footer-links {
+    flex-direction: column; /* stack footer link blocks vertically on small screens */
+    gap: 20px; /* reduce gap for vertical layout */
+  }
+
+  .hero h1 {
+    font-size: 2rem; /* scale down hero headline on small screens */
+  }
+
+  .fixed-header {
+    padding: 0.5rem; /* reduce header padding on small screens */
+    height: auto; /* allow header to size to content on mobile */
+  }
+
+  .logo img {
+    height: 56px; /* smaller logo height for mobile */
+  }
+}
+
+/* Utility container */
+.container {
+  max-width: 1200px; /* content width constraint */
+  margin: 0 auto; /* center horizontally */
+  padding: 0 1rem; /* horizontal padding */
+}
+
+/* End of file */

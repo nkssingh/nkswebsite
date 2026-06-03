@@ -1,0 +1,339 @@
+/* Typography & Colors */
+:root {  /* Define global CSS variables for consistent theme colors */
+  --primary-blue: #0a3d62;   /* Main brand blue */
+  --accent-gold: #f1c40f;    /* Highlight gold color */
+  --neutral-gray: #6c757d;   /* Neutral gray for text/elements */
+  --light-bg: #f8f9fa;       /* Light background color */
+}
+
+html, body {
+  height: 100%;   /* Ensure full height */
+  margin: 0;      /* Remove default margin */
+}
+
+body {
+  display: flex;                  /* Use flexbox layout */
+  flex-direction: column;         /* Stack content vertically */
+  min-height: 100vh;              /* Full viewport height */
+  font-family: 'Roboto', sans-serif; /* Set font */
+  background: var(--light-bg);    /* Apply light background */
+  color: #333;                    /* Default text color */
+  line-height: 1.6;               /* Improve readability */
+}
+
+/* Header */
+.fixed-header {
+  background: var(--primary-blue); /* Header background color */
+  color: #fff;                     /* Header text color */
+  padding: 15px 40px;              /* Spacing inside header */
+  position: fixed;                 /* Fix header at top */
+  top: 0;                          /* Position at top */
+  width: 100%;                     /* Full width */
+  z-index: 1000;                   /* Keep above other content */
+  display: flex;                   /* Flex layout for logo/nav */
+  align-items: center;             /* Vertically center items */
+  box-sizing: border-box;          /* Include padding in width */
+}
+
+.logo {
+  font-size: 1.6rem;   /* Logo text size */
+  font-weight: 700;    /* Bold logo */
+  flex: 1;             /* Take equal space */
+  text-align: left;    /* Align logo left */
+}
+
+.center-nav {
+  flex: 2;             /* Larger space for nav */
+  text-align: center;  /* Center nav items */
+}
+
+.center-nav ul {
+  list-style: none;    /* Remove bullets */
+  display: inline-flex;/* Horizontal nav */
+  gap: 25px;           /* Space between items */
+  margin: 0;           /* Remove margin */
+  padding: 0;          /* Remove padding */
+}
+
+.center-nav li {
+  position: relative;  /* Needed for clickable links */
+  z-index: 1001;       /* Above header background */
+}
+
+.center-nav a {
+  color: #fff;                     /* Link color */
+  text-decoration: none;           /* Remove underline */
+  font-weight: 500;                /* Medium weight */
+  transition: color 0.3s ease;     /* Smooth hover effect */
+  padding: 6px 10px;               /* Clickable area */
+  display: inline-block;           /* Make full area clickable */
+}
+
+.center-nav a:hover {
+  color: var(--accent-gold);       /* Change color on hover */
+}
+
+/* Main Content */
+main {
+  flex: 1;                         /* Push footer down */
+  padding: 120px 20px 40px;        /* Space around content */
+}
+
+/* Footer */
+footer {
+  background: var(--primary-blue); /* Footer background */
+  color: #fff;                     /* Footer text color */
+  padding: 40px 20px;              /* Spacing */
+  margin-top: auto;                /* Stick to bottom */
+}
+
+.footer-container {
+  display: flex;                   /* Flex layout */
+  justify-content: space-between;  /* Spread columns */
+  flex-wrap: wrap;                 /* Wrap on small screens */
+  margin-bottom: 20px;             /* Space below */
+}
+
+.footer-col {
+  flex: 1;                         /* Equal width */
+  min-width: 200px;                /* Minimum size */
+  margin: 10px;                    /* Spacing */
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;             /* Space below heading */
+  font-weight: 600;                /* Bold heading */
+  color: var(--accent-gold);       /* Gold heading color */
+}
+
+.footer-col ul {
+  list-style: none;                /* Remove bullets */
+  padding: 0;                      /* Remove padding */
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;              /* Space between links */
+}
+
+.footer-col ul li a {
+  color: #fff;                     /* Link color */
+  text-decoration: none;           /* Remove underline */
+  transition: color 0.3s ease;     /* Smooth hover */
+}
+
+.footer-col ul li a:hover {
+  color: var(--accent-gold);       /* Gold hover color */
+}
+
+.footer-bottom {
+  text-align: center;              /* Center text */
+  font-size: 0.9rem;               /* Smaller text */
+  border-top: 1px solid rgba(255,255,255,0.2); /* Subtle border */
+  padding-top: 15px;               /* Space above text */
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;                   /* Flex layout */
+  gap: 12px;                       /* Space between icons */
+  align-items: center;             /* Center vertically */
+}
+
+.social-icons img {
+  width: 28px;                     /* Icon size */
+  height: 28px;
+  object-fit: contain;             /* Keep aspect ratio */
+  border-radius: 4px;              /* Rounded corners */
+  transition: transform 0.3s ease; /* Smooth hover */
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);           /* Slight zoom on hover */
+}
+
+/* Loader */
+#loader {
+  position: fixed;                 /* Cover entire screen */
+  width: 100%;
+  height: 100%;
+  background: var(--primary-blue); /* Loader background */
+  display: flex;                   /* Center spinner */
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;                   /* Above all content */
+}
+
+.loader-spinner {
+  border: 6px solid #f3f3f3;       /* Light border */
+  border-top: 6px solid var(--accent-gold); /* Gold top border */
+  border-radius: 50%;              /* Circle */
+  width: 60px;                     /* Size */
+  height: 60px;
+  animation: spin 1s linear infinite; /* Continuous rotation */
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); } /* Full rotation */
+}
+
+/* Cards */
+.service-grid, .product-grid {
+  display: grid;                   /* Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+  gap: 25px;                       /* Space between cards */
+}
+
+.service-card, .product-card {
+  background: #fff;                /* White background */
+  padding: 25px;                   /* Inner spacing */
+  border-radius: 8px;              /* Rounded corners */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* Subtle shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover */
+}
+
+.service-card:hover, .product-card:hover {
+  transform: translateY(-6px);     /* Lift effect */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15); /* Stronger shadow */
+}
+
+/* Accordion */
+.accordion-btn {
+  background: var(--primary-blue); /* Button background */
+  color: #fff;                     /* Text color */
+  cursor: pointer;                 /* Pointer cursor */
+  padding: 12px;                   /* Inner spacing */
+  width: 100%;                     /* Full width */
+  text-align: left;                /* Align text left */
+  border: none;                    /* Remove border */
+  outline: none;                   /* Remove outline */
+  font-size: 1rem;                 /* Font size */
+  margin-top: 10px;                /* Space above */
+  border-radius: 4px;              /* Rounded corners */
+  display: flex;                   /* Flex layout */
+  justify-content: space-between;  /* Spread content */
+  align-items: center;             /* Center vertically */
+}
+
+.accordion-btn:hover {
+  background: var(--accent-gold);  /* Gold hover */
+  color: #000;                     /* Black text on hover */
+}
+
+.accordion-content {
+  display: none;                   /* Hidden by default */
+  padding: 15px;                   /* Inner spacing */
+  background: #f9f9f9;             /* Light background */
+  border: 1px solid #ddd;          /* Border */
+  border-radius: 4px;              /* Rounded corners */
+  margin-top: 5px;                 /* Space above */
+  text-align: left;                /* Align text left */
+}
+
+/* Hero Section */
+.hero {
+  background: url("/static/images/it_background.png") no-repeat center center; /* Background image */
+  background-size: contain;        /* Keep aspect ratio */
+  background-repeat: no-repeat;    /* Prevent repeat */
+  background-position: center;     /* Center image */
+  height: 50vh;                    /* Half viewport height */
+  margin: 0 auto;                  /* Center horizontally */
+  display: flex;                   /* Flex layout */
+  justify-content: center;         /* Center content */
+  align-items: center;             /* Center vertically */
+  text-align: center;              /* Center text */
+  position: relative;              /* Needed
+  .hero {
+  background: url("/static/images/it_background.png") no-repeat center center; /* Background image centered */
+  background-size: contain;        /* Keep aspect ratio, shrink width */
+  background-repeat: no-repeat;    /* Prevent tiling */
+  background-position: center;     /* Center image */
+  height: 50vh;                    /* Half viewport height */
+  margin: 0 auto;                  /* Center horizontally */
+  display: flex;                   /* Flex layout */
+  justify-content: center;         /* Center content horizontally */
+  align-items: center;             /* Center content vertically */
+  text-align: center;              /* Center text alignment */
+  position: relative;              /* Needed for overlay (::before) */
+  color: #fff;                     /* White text */
+  overflow: hidden;                /* Prevent flicker when loader hides */
+}
+
+.hero::before {
+  content: "";                     /* Empty pseudo-element for overlay */
+  position: absolute;              /* Cover entire hero */
+  inset: 0;                        /* Stretch to all sides */
+  background: rgba(0,0,0,0.4);     /* Semi-transparent overlay for readability */
+}
+
+.hero-content {
+  position: relative;              /* Keep text above overlay */
+  z-index: 1;                      /* Ensure text is visible */
+}
+
+.hero h1 {
+  font-size: 2.5rem;               /* Large heading */
+  margin-bottom: 20px;             /* Space below heading */
+}
+
+.hero p {
+  font-size: 1rem;                 /* Paragraph size */
+  max-width: 500px;                /* Limit width for readability */
+  margin: 0 auto;                  /* Center paragraph */
+}
+
+/* Responsive Nav */
+@media (max-width: 768px) {        /* Apply styles on smaller screens */
+  .center-nav ul {
+    flex-direction: column;        /* Stack nav items vertically */
+    background: var(--primary-blue); /* Blue background */
+    position: absolute;            /* Position dropdown */
+    top: 60px;                     /* Below header */
+    right: 0;                      /* Align to right */
+    width: 220px;                  /* Fixed width */
+    display: none;                 /* Hidden by default */
+  }
+  .center-nav ul.show {
+    display: flex;                 /* Show when toggled */
+  }
+}
+
+/* === Soft Theme Section === */
+.soft-theme {
+  background: linear-gradient(135deg, #f9f9fb, #eef3f7); /* Soft gradient background */
+  padding: 40px 0;                /* Vertical spacing */
+}
+
+.soft-theme h1,
+.soft-theme h2,
+.soft-theme h3 {
+  color: #1a3c6e;                 /* Deep blue headings */
+}
+
+.soft-theme p {
+  color: #333;                    /* Dark text */
+  line-height: 1.6;               /* Readable spacing */
+}
+
+/* === Product Page Enhancements === */
+
+/* Background styling for product cards */
+.bg-box {
+  background: linear-gradient(135deg, #f0f8ff, #e6f2ff); /* Soft gradient background */
+  padding: 20px;                  /* Inner spacing */
+  border-radius: 8px;             /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Subtle shadow */
+  margin-bottom: 20px;            /* Space below box */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover effect */
+}
+
+/* Hover effect for interactivity */
+.bg-box:hover {
+  transform: translateY(-4px);    /* Lift effect */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15); /* Stronger shadow */
+}
+
+/* Highlight headers inside lists */
+.highlight-header {
+  color: #0056b3;                 /* Deep blue text */
+  font-weight: bold;              /* Bold emphasis */
+}

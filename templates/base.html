@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- Document type declaration: tells the browser this is an HTML5 document -->
+<html lang="en">
+<!-- Root element with language attribute for accessibility and SEO -->
+<head>
+  <!-- Head contains metadata, links, and title -->
+  <meta charset="utf-8">
+  <!-- Character encoding: ensures correct rendering of characters -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Responsive viewport: makes layout adapt to mobile devices -->
+  <meta name="description" content="Nagasha Systems - Telecom, Cloud and SIP solutions">
+  <!-- Meta description: used by search engines and when sharing links -->
+  <title>Nagasha Systems</title>
+  <!-- Page title shown in browser tab and search results -->
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+  <!-- Favicon: small icon shown in browser tab; uses Flask url_for to locate static file -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Link to external stylesheet; Flask url_for resolves the static file path -->
+</head>
+<body>
+  <!-- Body contains visible page content and interactive elements -->
+
+  <!-- Skip link: first focusable element for keyboard users -->
+  <a class="skip-link" href="#main-content"><!-- Visible text for screen readers and keyboard users -->Skip to content</a>
+  <!-- The skip link allows keyboard users to jump straight to main content -->
+
+  <!-- Loader: optional overlay shown while page is loading -->
+  <div id="loader" aria-hidden="true" style="display:none;">
+    <!-- Loader container: hidden by default; script toggles visibility if needed -->
+    <div class="loader-spinner" role="status" aria-label="Loading"></div>
+    <!-- Visual spinner element with ARIA role for assistive tech -->
+  </div>
+
+  <!-- Header -->
+  <header class="fixed-header" role="banner">
+    <!-- role banner: landmark for assistive tech -->
+    <div class="logo" aria-hidden="false">
+      <!-- Logo container -->
+      <a href="{{ url_for('index') }}" aria-label="Nagasha Systems Home">
+        <!-- Link around logo for easy navigation to home -->
+        <img src="{{ url_for('static', filename='images/nagasha-logo.png') }}" alt="Nagasha Systems Logo">
+        <!-- Company logo image with alt text for accessibility -->
+      </a>
+    </div>
+
+    <nav class="center-nav" role="navigation" aria-label="Main navigation">
+      <!-- Main navigation with ARIA label -->
+      <ul>
+        <!-- Navigation list -->
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <!-- Home link -->
+        <li><a href="{{ url_for('offerings') }}">Offerings</a></li>
+        <!-- Offerings link -->
+        <li><a href="{{ url_for('products') }}">Products</a></li>
+        <!-- Products link -->
+        <li><a href="{{ url_for('services') }}">Services</a></li>
+        <!-- Services link -->
+        <li><a href="{{ url_for('use_cases') }}">Use Cases</a></li>
+        <!-- Use Cases link -->
+        <li><a href="{{ url_for('case_studies') }}">Case Studies</a></li>
+        <!-- Case Studies link -->
+        <li><a href="{{ url_for('about_us') }}">About Us</a></li>
+        <!-- About Us link -->
+        <li><a href="{{ url_for('contact_us') }}">Contact Us</a></li>
+        <!-- Contact Us link -->
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content" role="main" tabindex="-1">
+    <!-- role main and id used by skip link; tabindex allows programmatic focus -->
+    {% block content %}
+    <!-- Jinja block: child templates will inject page-specific content here -->
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo" class="footer">
+    <!-- Footer landmark for assistive tech -->
+    <div class="footer-container container">
+      <!-- Footer container: layout wrapper -->
+
+      <!-- Quick Links split into 2 blocks -->
+      <div class="footer-col quick-links">
+        <!-- Column for quick links -->
+        <h4>Quick Links</h4>
+        <!-- Column heading -->
+        <div class="footer-links">
+          <!-- Wrapper for two link blocks -->
+          <ul class="footer-block">
+            <!-- First block of quick links -->
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('offerings') }}">Offerings</a></li>
+            <li><a href="{{ url_for('products') }}">Products</a></li>
+            <li><a href="{{ url_for('services') }}">Services</a></li>
+          </ul>
+          <ul class="footer-block">
+            <!-- Second block of quick links -->
+            <li><a href="{{ url_for('use_cases') }}">Use Cases</a></li>
+            <li><a href="{{ url_for('case_studies') }}">Case Studies</a></li>
+            <li><a href="{{ url_for('about_us') }}">About Us</a></li>
+            <li><a href="{{ url_for('contact_us') }}">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Our Solutions -->
+      <div class="footer-col">
+        <!-- Column for solutions -->
+        <h4>Our Solutions</h4>
+        <ul>
+          <li><a href="{{ url_for('services') }}">Telecom Solutions</a></li>
+          <li><a href="{{ url_for('products') }}">Cloud Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Specialized Services -->
+      <div class="footer-col">
+        <!-- Column for specialized services -->
+        <h4>Specialized Services</h4>
+        <ul>
+          <li><a href="#">Cloud Hosting</a></li>
+          <li><a href="#">SIP &amp; SBC Integration</a></li>
+          <!-- Use HTML entity &amp; for ampersand to ensure valid HTML -->
+        </ul>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="footer-col">
+        <!-- Column for social links -->
+        <h4>Follow Us</h4>
+        <div class="social-icons" aria-label="Social media links">
+          <!-- Social icons wrapper with ARIA label -->
+          <a href="#" aria-label="Facebook"><img src="{{ url_for('static', filename='images/facebook.png') }}" alt="Facebook"></a>
+          <a href="#" aria-label="Twitter"><img src="{{ url_for('static', filename='images/twitter.png') }}" alt="Twitter"></a>
+          <a href="#" aria-label="LinkedIn"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
+          <a href="#" aria-label="Messenger"><img src="{{ url_for('static', filename='images/messenger.png') }}" alt="Messenger"></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2026 Nagasha Systems | All Rights Reserved</p>
+    <!-- Copyright / legal notice -->
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Hide loader when page finishes loading
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      // If loader exists, hide it to reveal page content
+      if (loader) loader.style.display = "none";
+    });
+
+    // Ensure main receives focus after skip link is used (improves keyboard experience)
+    document.querySelectorAll('.skip-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const target = document.getElementById('main-content');
+        // Small timeout ensures browser jump completes before focusing
+        if (target) setTimeout(() => target.focus(), 10);
+      });
+    });
+  </script>
+</body>
+</html>
